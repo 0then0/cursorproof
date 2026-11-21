@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "tool_version": "test",
+  "consistency": "static",
+  "notes": ["Synthetic data for offline pagination tests."],
+  "traversals": [
+    {
+      "limit": 2,
+      "pages": [
+        {
+          "number": 1,
+          "request": "https://api.test/orders?limit=2",
+          "cursor": null,
+          "next_cursor": "cursor_1",
+          "items": [{"id": 101}, {"id": 102}]
+        },
+        {
+          "number": 2,
+          "request": "https://api.test/orders?limit=2&cursor=cursor_1",
+          "cursor": "cursor_1",
+          "next_cursor": null,
+          "items": [{"id": 103}, {"id": 104}]
+        }
+      ],
+      "stop": "terminal"
+    }
+  ]
+}
